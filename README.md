@@ -17,7 +17,7 @@ Companies buy software faster than they track it: duplicate tools get purchased,
 
 ## How Grok Bot, Grok Build, and this repo work together
 
-- **Grok Bot** is the front door in chat. It talks to requesters and approvers, shows tap-to-answer cards, and runs scheduled routines for renewals, stale approvals, and usage checks. It plays the scripts' answers back and never picks a tier, approves a vendor, marks a proof, or signs an exit. See [Enterprise Vendor Management on Grok Bot](https://x.ai/bot/sOo-leLWfwMha1vOIH3Jv).
+- **Grok Bot** is the front door in chat. It talks to requesters and approvers, shows tap-to-answer cards, and runs scheduled routines for renewals, stale approvals, and usage checks. It plays the scripts' answers back and never picks a tier, approves a vendor, marks a proof, or signs an exit. See [Enterprise Vendor Management on Grok Bot](https://x.ai/bot/WfiZCLR39n4_-HT2p9QuZ).
 - **Grok Build** runs on-demand cloud research agents. They read a vendor's public security, privacy, and pricing pages and return a cited research pack.
 - **This repo** holds the deterministic, zero-dependency Python rules, the tickets, and the audit log. Scripts check intake, score the tier, route approvers, and refuse a close without proof, so the AI never approves, routes, or cancels anything on its own.
 
