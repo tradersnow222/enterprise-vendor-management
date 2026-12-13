@@ -2,11 +2,32 @@
 
 One governed record for a vendor's whole life: should we even buy it, who approved it, is it still worth paying for, and how we got out. Scripts decide, named people approve in their own words, and every step lands in an audit log.
 
-Acme is a demo company with synthesized people. Northwind Goods is the fork sample config, also with synthesized people. Vendor facts come from public pages. Python 3.9 or newer, standard library only, no pip installs.
-
 ![Dry run of the real scripts across all four stages: need check, onboard, usage audit and review, offboard](docs/demo/demo.gif)
 
 A real terminal recording of the real scripts, run against the fork sample config. Nothing is sent, no API key is read, and it costs nothing. Recording script: [`docs/demo/record-demo.sh`](docs/demo/record-demo.sh).
+
+## Why this exists & expected results
+
+Companies buy software faster than they track it: duplicate tools get purchased, approvals vary by team, unused seats renew on autopilot, and departed vendors keep access. Enterprise Vendor Management puts one governed record and the same rules behind every vendor, so:
+
+- **Fewer duplicate or unnecessary purchases.** Stage 1, "Do we even need a vendor?", checks an existing tool, an internal build, or an AI agent like Grok Bot before anything is bought.
+- **Faster, consistent onboarding.** A script scores the same risk questions for every request and routes it to the approvers its tier requires.
+- **Unused seats caught before renewal.** Usage audits rank dormant and underused paid vendors, and reviews open ahead of the renewal notice date.
+- **Audit-ready offboarding with no zombie access.** An exit cannot close until every recorded access is revoked with proof and a named approver signs.
+
+## How Grok Bot, Grok Build, and this repo work together
+
+- **Grok Bot** is the front door in chat. It talks to requesters and approvers, shows tap-to-answer cards, and runs scheduled routines for renewals, stale approvals, and usage checks. It plays the scripts' answers back and never picks a tier, approves a vendor, marks a proof, or signs an exit. See [Enterprise Vendor Management on Grok Bot](https://x.ai/bot/sOo-leLWfwMha1vOIH3Jv).
+- **Grok Build** runs on-demand cloud research agents. They read a vendor's public security, privacy, and pricing pages and return a cited research pack.
+- **This repo** holds the deterministic, zero-dependency Python rules, the tickets, and the audit log. Scripts check intake, score the tier, route approvers, and refuse a close without proof, so the AI never approves, routes, or cancels anything on its own.
+
+```mermaid
+flowchart LR
+  A["Requester or approver"] --> B["Grok Bot: front door in chat"]
+  B --> D["This repo: Python rules, tickets, audit log"]
+  C["Grok Build: cited public research packs"] --> D
+  D --> E["Named people approve, in their own words"]
+```
 
 ## The lifecycle in four stages
 
@@ -17,7 +38,23 @@ A real terminal recording of the real scripts, run against the fork sample confi
 | 3. Monitor usage and re-evaluate | Is it still used, still safe, still needed? | The business owner, at each review | `scripts.usage_audit`, `scripts.review` (asks the stage 1 question again) |
 | 4. Offboard or replace with Grok Bot | Revoke, export, cancel, prove it | Owner opens; a named approver signs | `scripts.offboard`, `scripts.offboard_run` |
 
+## How it works
+
+The bot talks. The agent researches. Scripts decide. People approve.
+
+1. **Need check.** A named owner answers stage 1. (person, then script)
+2. **Ask.** The Grok Bot takes the request. A script checks five intake fields and will not route an incomplete one. (bot, then script)
+3. **Research.** A cloud agent reads the vendor's public pages, and a script checks the pack. (model, then script)
+4. **Tier and route.** A script scores 11 factual answers and picks the tier and the approvers. The requester never picks a tier. (script)
+5. **Approve.** A named person decides in their own words. Placeholder quotes like `.` are refused. (person, then script)
+6. **Watch.** Reviews open on a schedule, or early on expired evidence, a renewal window, a sub-processor change, or an incident. The usage audit ranks idle spend. (person, then script)
+7. **Exit.** Each recorded access becomes a revoke line. Close waits for proof on every line and a named signature. (person, then script)
+
+Every audit row is labeled `script`, `model` or `person`.
+
 ## Quickstart
+
+Acme is a demo company with synthesized people. Northwind Goods is the fork sample config, also with synthesized people. Vendor facts come from public pages. Python 3.9 or newer, standard library only, no pip installs.
 
 Run from the repo root. Every command is a dry run on synthesized data.
 
@@ -54,24 +91,6 @@ Before a request is onboarded, and again at every renewal review, a named person
 - a decision of `skip`, `partly` or `buy`, a named approver, and a rationale in their words.
 
 The script refuses a missing alternative, a missing or bot approver, a thin rationale, a `buy` when something already covers the need, and a `skip` when nothing does. `--log` writes one audit row. At a review, `--need-check` attaches the same answer to the decision, and a `skip` answer only allows `exit`. The two samples live in `data/samples/need/`: an honest `buy` (Figma) and a `skip` that a meeting tool plus Grok Bot replace (Otter.ai).
-
-## How it works
-
-The bot talks. The agent researches. Scripts decide. People approve.
-
-1. **Need check.** A named owner answers stage 1. (person, then script)
-2. **Ask.** The Grok Bot takes the request. A script checks five intake fields and will not route an incomplete one. (bot, then script)
-3. **Research.** A cloud agent reads the vendor's public pages, and a script checks the pack. (model, then script)
-4. **Tier and route.** A script scores 11 factual answers and picks the tier and the approvers. The requester never picks a tier. (script)
-5. **Approve.** A named person decides in their own words. Placeholder quotes like `.` are refused. (person, then script)
-6. **Watch.** Reviews open on a schedule, or early on expired evidence, a renewal window, a sub-processor change, or an incident. The usage audit ranks idle spend. (person, then script)
-7. **Exit.** Each recorded access becomes a revoke line. Close waits for proof on every line and a named signature. (person, then script)
-
-Every audit row is labeled `script`, `model` or `person`. [INTERVIEW.md](INTERVIEW.md) has the diagrams and the long write-up.
-
-## Pairs with the Grok Bot template
-
-The Enterprise Vendor Management Grok Bot template is the front door: it talks to requesters and approvers in chat and calls these scripts. This repo is the system of record: the rules, the tickets, the audit log, and the checks. The bot plays the scripts' answers back. It never picks a tier, approves a vendor, marks a proof, or signs an exit.
 
 ## Risk tiers
 
