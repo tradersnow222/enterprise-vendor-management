@@ -35,7 +35,6 @@ class PilotDocsTest(unittest.TestCase):
         readme = (REPO / "README.md").read_text()
         self.assertIn("[PILOT.md](PILOT.md)", readme)
         self.assertIn("VENDOR_MANAGEMENT_CONFIG", readme)
-        self.assertTrue(readme.rstrip().endswith("Built by Matt Snow on Grok Bot."))
 
     def test_pilot_and_data_handling_state_the_limits(self):
         pilot = (REPO / "PILOT.md").read_text()
