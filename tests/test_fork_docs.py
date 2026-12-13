@@ -5,10 +5,9 @@ REPO = Path(__file__).resolve().parent.parent
 
 
 class ForkDocsTest(unittest.TestCase):
-    def test_readme_leads_with_the_demo_note_and_the_footer(self):
+    def test_readme_leads_with_the_demo_note(self):
         text = (REPO / "README.md").read_text()
         self.assertIn("Acme is a demo company with synthesized people.", text)
-        self.assertTrue(text.rstrip().endswith("Built by Matt Snow on Grok Bot."))
         lowered = text.lower()
         self.assertNotIn("not affiliated", lowered)
         self.assertNotIn("unofficial", lowered)

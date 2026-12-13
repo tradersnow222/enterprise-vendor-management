@@ -313,5 +313,3 @@ Later, and not in this version: choosing a cheaper or stronger research model by
 Also not built: a connector to Jira or ServiceNow, a way to reassign the business owner on an onboarding ticket, and a command that turns a fresh request or live intake answers straight into an onboarding ticket (today a ticket is created from a sample name, so for another vendor you copy a file in `data/samples/`, keep the same JSON shape, and pass its short name to `python3 -m scripts.ticket`, as described above). Unused-vendor tickets are opened from a usage file instead, as described above.
 
 </details>
-
-Built by Matt Snow on Grok Bot.
