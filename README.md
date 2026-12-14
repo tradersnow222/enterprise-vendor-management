@@ -1,10 +1,6 @@
 # Enterprise Vendor Management
 
-One governed record for a vendor's whole life: should we even buy it, who approved it, is it still worth paying for, and how we got out. Scripts decide, named people approve in their own words, and every step lands in an audit log.
-
-![Dry run of the real scripts across all four stages: need check, onboard, usage audit and review, offboard](docs/demo/demo.gif)
-
-A real terminal recording of the real scripts, run against the fork sample config. Nothing is sent, no API key is read, and it costs nothing. Recording script: [`docs/demo/record-demo.sh`](docs/demo/record-demo.sh).
+A central governed record for a vendor's entire lifecycle: should we even buy it, who approved it, is it still worth paying for, and how we got out. Scripts decide, named people approve in their own words, and every step lands in an audit log.
 
 ## Why this exists & expected results
 
