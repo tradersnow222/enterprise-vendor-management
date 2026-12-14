@@ -36,7 +36,7 @@ flowchart LR
 
 ## How it works
 
-The bot talks. The agent researches. Scripts decide. People approve.
+The bot collects info -> the agent researches -> scripts decide -> people approve.
 
 1. **Need check.** A named owner answers stage 1. (person, then script)
 2. **Ask.** The Grok Bot takes the request. A script checks five intake fields and will not route an incomplete one. (bot, then script)
