@@ -36,11 +36,11 @@ flowchart LR
 
 ## How it works
 
-The bot collects info -> the agent researches -> scripts decide -> people approve.
+The bot collects info -> the Grok Build agent researches -> scripts decide -> people approve.
 
 1. **Need check.** A named owner answers stage 1. (person, then script)
 2. **Ask.** The Grok Bot takes the request. A script checks five intake fields and will not route an incomplete one. (bot, then script)
-3. **Research.** A cloud agent reads the vendor's public pages, and a script checks the pack. (model, then script)
+3. **Research.** A Grok Build agent reads the vendor's public pages, and a script checks the pack. (model, then script)
 4. **Tier and route.** A script scores 11 factual answers and picks the tier and the approvers. The requester never picks a tier. (script)
 5. **Approve.** A named person decides in their own words. Placeholder quotes like `.` are refused. (person, then script)
 6. **Watch.** Reviews open on a schedule, or early on expired evidence, a renewal window, a sub-processor change, or an incident. The usage audit ranks idle spend. (person, then script)
@@ -100,7 +100,7 @@ A blank or "not sure" answer moves the tier up, never down. Auto-decide is off b
 
 ## Safety
 
-- **Dry run by default.** Research reads public pages. Nothing is sent unless you pass `--live` with `CURSOR_API_KEY` set.
+- **Dry run by default.** Research reads public pages. Nothing is sent unless you pass `--live` with `CURSOR_API_KEY` set to launch a Grok Build agent.
 - **A human for anything irreversible.** The bot never approves, never signs, and never stores a bank detail, tax ID, SSN, password or API key value. Silence is never a yes.
 - **Trace everything.** Who, when, what they saw, and what it cost, in `runs/<id>/audit.csv`.
 - **Real data stays out.** See [DATA-HANDLING.md](DATA-HANDLING.md).
@@ -124,12 +124,12 @@ The sample walk below needs none of them. Slack and email notices stay off until
 | Variable | When |
 |---|---|
 | `VENDOR_MANAGEMENT_CONFIG` | Path to your company JSON. The older `VENDOR_ONBOARDING_CONFIG` is still read when this is unset. Default is `config/company.json`. See [PILOT.md](PILOT.md). |
-| `VENDOR_MANAGEMENT_REPO` | Repo URL the research agent clones. The older `VENDOR_ONBOARDING_REPO` is still read when this is unset. Default is `git remote get-url origin`, with any credentials removed. |
-| `CURSOR_API_KEY` | Only if you pass `--live`. Dry run is the default and sends nothing. |
+| `VENDOR_MANAGEMENT_REPO` | Repo URL the Grok Build research agent clones. The older `VENDOR_ONBOARDING_REPO` is still read when this is unset. Default is `git remote get-url origin`, with any credentials removed. |
+| `CURSOR_API_KEY` | Only if you pass `--live` to launch a Grok Build research agent. Dry run is the default and sends nothing. |
 | `APPROVAL_SLACK_WEBHOOK_URL` | Slack incoming webhook for an approval notice. Unset skips Slack. |
 | `APPROVAL_SMTP_HOST` | SMTP host for an approval notice. Unset skips email. Port, user, password, and from are in [DATA-HANDLING.md](DATA-HANDLING.md). |
 | `APPROVAL_REVIEW_BASE_URL` | Prefix of the review link in an approval notice. |
-| `VENDOR_MANAGEMENT_WEBHOOK_URL`, `VENDOR_MANAGEMENT_WEBHOOK_SECRET`, `VENDOR_MANAGEMENT_WEBHOOK_KEY_HEADER` | Research-done webhook for the cloud agent hook. The older `ACME_WEBHOOK_*` names are still read when these are unset. |
+| `VENDOR_MANAGEMENT_WEBHOOK_URL`, `VENDOR_MANAGEMENT_WEBHOOK_SECRET`, `VENDOR_MANAGEMENT_WEBHOOK_KEY_HEADER` | Research-done webhook for the Grok Build agent hook. The older `ACME_WEBHOOK_*` names are still read when these are unset. |
 
 ### Set your company
 
@@ -199,7 +199,7 @@ Record an API key by its name, never the key itself. The access kinds the script
 
 The sample decision times are 2026-10-09. A ticket created on a later day and closed at that sample time can show a negative days-open. The recorded decision is still `approved`.
 
-Tickets land in `tickets/`, packs in `packs/`, and the audit log at `runs/<id>/audit.csv`. See [DATA-HANDLING.md](DATA-HANDLING.md). The longer demo writeup is in [INTERVIEW.md](INTERVIEW.md).
+Tickets land in `tickets/`, packs in `packs/`, and the audit log at `runs/<id>/audit.csv`. See [DATA-HANDLING.md](DATA-HANDLING.md).
 
 </details>
 
@@ -275,7 +275,7 @@ Every verdict, evidence hash, and verifier reason is a row in the audit CSV. A w
 
 <details><summary>Data handling and what not to type</summary>
 
-Tickets land in `tickets/`, packs in `packs/`, and the audit log at `runs/<id>/audit.csv`. See [DATA-HANDLING.md](DATA-HANDLING.md). Do not type bank details, a tax ID, an SSN, a password, or an API key value. The longer demo writeup is in [INTERVIEW.md](INTERVIEW.md).
+Tickets land in `tickets/`, packs in `packs/`, and the audit log at `runs/<id>/audit.csv`. See [DATA-HANDLING.md](DATA-HANDLING.md). Do not type bank details, a tax ID, an SSN, a password, or an API key value.
 
 </details>
 
