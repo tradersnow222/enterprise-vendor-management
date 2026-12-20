@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" width="960" height="320">
+  <rect width="960" height="320" rx="12" fill="#f8f7f4"/>
+  <rect x="0.5" y="0.5" width="959" height="319" rx="11.5" fill="none" stroke="rgba(15,23,42,0.12)"/>
+  <style>
+    .t { font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif; }
+    .m { font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace; }
+  </style>
+
+  <!-- Title -->
+  <text x="32" y="40" class="t" font-size="15" font-weight="600" fill="#0f172a">4-Stage Vendor Lifecycle with Fail-Closed Human Gates</text>
+  <text x="928" y="40" text-anchor="end" class="m" font-size="11" fill="#64748b">Deterministic Python CLI + Grok Bot</text>
+
+  <!-- Connectors -->
+  <g stroke="rgba(15,23,42,0.22)" stroke-width="1.5" fill="none">
+    <line x1="224" y1="116" x2="256" y2="116"/>
+    <line x1="448" y1="116" x2="480" y2="116"/>
+    <line x1="672" y1="116" x2="704" y2="116"/>
+    <line x1="352" y1="164" x2="352" y2="212"/>
+    <line x1="800" y1="164" x2="800" y2="212"/>
+  </g>
+
+  <!-- Stage 1 -->
+  <rect x="32" y="68" width="192" height="96" rx="8" fill="#ffffff" stroke="rgba(15,23,42,0.12)"/>
+  <text x="48" y="94" class="m" font-size="11" fill="#64748b">STAGE 1</text>
+  <text x="48" y="116" class="t" font-size="14" font-weight="600" fill="#0f172a">Build vs Buy</text>
+  <text x="48" y="138" class="t" font-size="12" fill="#475569">Check if Grok Bot already</text>
+  <text x="48" y="152" class="t" font-size="12" fill="#475569">covers the job first</text>
+
+  <!-- Stage 2 -->
+  <rect x="256" y="68" width="192" height="96" rx="8" fill="#ffffff" stroke="rgba(15,23,42,0.12)"/>
+  <text x="272" y="94" class="m" font-size="11" fill="#64748b">STAGE 2</text>
+  <text x="272" y="116" class="t" font-size="14" font-weight="600" fill="#0f172a">Risk-Tier Onboard</text>
+  <text x="272" y="138" class="t" font-size="12" fill="#475569">Public-page research +</text>
+  <text x="272" y="152" class="t" font-size="12" fill="#475569">deterministic tier routing</text>
+
+  <!-- Stage 3 -->
+  <rect x="480" y="68" width="192" height="96" rx="8" fill="#ffffff" stroke="rgba(15,23,42,0.12)"/>
+  <text x="496" y="94" class="m" font-size="11" fill="#64748b">STAGE 3</text>
+  <text x="496" y="116" class="t" font-size="14" font-weight="600" fill="#0f172a">Usage &amp; Renewal</text>
+  <text x="496" y="138" class="t" font-size="12" fill="#475569">Flag dormant seats and</text>
+  <text x="496" y="152" class="t" font-size="12" fill="#475569">45-day renewal risk</text>
+
+  <!-- Stage 4 -->
+  <rect x="704" y="68" width="224" height="96" rx="8" fill="#ffffff" stroke="rgba(15,23,42,0.12)"/>
+  <text x="720" y="94" class="m" font-size="11" fill="#64748b">STAGE 4</text>
+  <text x="720" y="116" class="t" font-size="14" font-weight="600" fill="#0f172a">Verified Offboard</text>
+  <text x="720" y="138" class="t" font-size="12" fill="#475569">Export, revoke, cancel, and</text>
+  <text x="720" y="152" class="t" font-size="12" fill="#475569">log realized savings proof</text>
+
+  <!-- Bottom Row: Execution Layer + Focal Human Gate -->
+  <rect x="32" y="212" width="416" height="76" rx="8" fill="#ffffff" stroke="rgba(15,23,42,0.12)"/>
+  <text x="48" y="238" class="m" font-size="11" fill="#64748b">EXECUTION LAYER</text>
+  <text x="48" y="258" class="t" font-size="13" font-weight="600" fill="#0f172a">Grok Bot UI + Deterministic Python Scripts</text>
+  <text x="48" y="276" class="t" font-size="12" fill="#475569">Scripts decide routes, tiers, and close eligibility; audit.csv logs every step</text>
+
+  <rect x="480" y="212" width="448" height="76" rx="8" fill="rgba(2,132,199,0.08)" stroke="rgba(2,132,199,0.40)"/>
+  <text x="496" y="238" class="m" font-size="11" fill="#0284c7">FAIL-CLOSED GATE</text>
+  <text x="496" y="258" class="t" font-size="13" font-weight="600" fill="#0f172a">Named Human Approvals (Packet-Hash Bound)</text>
+  <text x="496" y="276" class="t" font-size="12" fill="#475569">Silence is never a yes; any edit to intake or research clears prior sign-offs</text>
+</svg>
