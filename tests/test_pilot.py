@@ -33,8 +33,10 @@ def run_script(args, env, cwd):
 class PilotDocsTest(unittest.TestCase):
     def test_readme_links_the_pilot_and_the_config_env(self):
         readme = (REPO / "README.md").read_text()
-        self.assertIn("[PILOT.md](PILOT.md)", readme)
-        self.assertIn("VENDOR_MANAGEMENT_CONFIG", readme)
+        reference = (REPO / "docs" / "reference.md").read_text()
+        self.assertIn("[Reference](docs/reference.md)", readme)
+        self.assertIn("[PILOT.md](../PILOT.md)", reference)
+        self.assertIn("VENDOR_MANAGEMENT_CONFIG", reference)
 
     def test_pilot_and_data_handling_state_the_limits(self):
         pilot = (REPO / "PILOT.md").read_text()
