@@ -1,6 +1,6 @@
 # Enterprise Vendor Management
 
-A governed vendor lifecycle (formerly Acme vendor review): decide whether to buy, route risk, wait for a named person's approval, and prove the exit. Try the live template: [Enterprise Vendor Management on Grok Bot](https://x.ai/bot/WfiZCLR39n4_-HT2p9QuZ).
+A governed vendor lifecycle: decide whether to buy, route risk, wait for a named person's approval, and prove the exit. Try the live template: [Enterprise Vendor Management on Grok Bot](https://x.ai/bot/WfiZCLR39n4_-HT2p9QuZ).
 
 <p align="center">
   <picture>
