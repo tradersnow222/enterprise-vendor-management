@@ -1,6 +1,6 @@
 # Enterprise Vendor Management
 
-A governed vendor lifecycle: decide whether to buy, route risk, wait for a named person's approval, and prove the exit. Try the live template: [Enterprise Vendor Management on Grok Bot](https://x.ai/bot/WfiZCLR39n4_-HT2p9QuZ).
+A governed vendor lifecycle (formerly Acme vendor review): decide whether to buy, route risk, wait for a named person's approval, and prove the exit. Try the live template: [Enterprise Vendor Management on Grok Bot](https://x.ai/bot/WfiZCLR39n4_-HT2p9QuZ).
 
 <p align="center">
   <picture>
@@ -54,11 +54,9 @@ make eval
 - **Packet-hash bound approvals.** Any edit to intake or the research pack clears prior sign-offs.
 - **Real data stays out.** See [DATA-HANDLING.md](DATA-HANDLING.md).
 
-## Production hooks & roadmap
+## Scope
 
-- **Enterprise ITSM connectors:** Wire ticket creation and approvals directly into Jira or ServiceNow.
-- **Dynamic tier routing:** Scale research model selection and intake questions automatically by risk tier.
-- **Compliance extensions:** Add hash-chained immutable audit logs, live sanctions checks, and SIG/CAIQ tracking.
+This repo ships a four-stage vendor lifecycle as Python scripts, sample data, and docs: a need check, onboard with named-person approvals, usage review, and offboard with proof.
 
 ## Documentation
 
