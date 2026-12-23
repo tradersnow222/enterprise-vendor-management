@@ -31,6 +31,22 @@ def has_offset(text):
         return False
 
 
+VAGUE_REPLIES = {
+    "looks fine", "looks good", "looks ok", "looks okay",
+    "looks fine to me", "looks good to me",
+    "sounds fine", "sounds good", "sounds ok", "sounds okay", "sounds good to me",
+    "seems fine", "seems good",
+    "fine", "good", "ok", "okay", "sure", "lgtm",
+    "all good", "fine by me", "good to go",
+    "yes", "yep", "yeah",
+}
+
+
+def vague_reply(quote):
+    cleaned = "".join(ch.lower() if ch.isalnum() or ch.isspace() else " " for ch in (quote or ""))
+    return " ".join(cleaned.split()) in VAGUE_REPLIES
+
+
 def main(argv):
     parser = argparse.ArgumentParser(
         description="Record a decision a named approver already gave, on the ticket and in the audit log.",
@@ -68,7 +84,7 @@ def main(argv):
             return 1
         try:
             exact_words(args.quote, f"the approver's exact words are required, not a placeholder: {args.quote!r}")
-            if args.quote.strip().rstrip("?").strip().lower() == "looks fine":
+            if vague_reply(args.quote):
                 raise ValueError("a vague reply does not count as approval")
             updated = record_decision(ticket["approvers"], args.role, args.name, args.decision, args.at, args.condition)
             if args.role in ticket.get("approvers", {}):
