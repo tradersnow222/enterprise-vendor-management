@@ -50,7 +50,7 @@ python3 -m scripts.offboard --ticket <id> --open --reason normal --by <owner> --
 # Prove all of it
 make test                  # unit tests (they pin the shipped demo config)
 make test-fork             # the same suite with VENDOR_MANAGEMENT_CONFIG=examples/company.sample.json
-make eval                  # lifecycle check: 19 of 19 PASS, then golden eval: 20 of 20 PASS
+make eval                  # lifecycle check: 19 of 19 PASS, then golden eval: 24 of 24 PASS
 ```
 
 ## Stage 1: do we even need a vendor?
@@ -188,7 +188,7 @@ A condition on `continue_with_conditions` is stored on that review. The status v
 
 `python3 -m scripts.register` lists every approved vendor that has not exited, with its tier, owner, next review date, and renewal date.
 
-`make eval` drives the samples through the whole lifecycle with the real scripts in a scratch folder. It covers a need check ending in buy and one ending in skip, a real approve, a real reject, reviews ending in continue and in exit, a due list, and an exit case that stays open until every proof and the sign-off are in, even when access is added or a proof is replaced after signing. A non-owner cannot open an exit, and a review cannot be decided once an exit exists. The lifecycle half prints `lifecycle check: 19 of 19 PASS`. Then it runs the 10 golden cases in `data/samples/golden-cases.json`, the follow-up wording checks, and the mutation audit, and ends with `golden eval: 20 of 20 PASS`. The register step uses `company_name` from the config. It does not grade a model. An approval is recorded only when the name is the person already on the route. Exit sign-off is recorded only from the approver for `lifecycle.exit_signoff_role` (security when that key is absent).
+`make eval` drives the samples through the whole lifecycle with the real scripts in a scratch folder. It covers a need check ending in buy and one ending in skip, a real approve, a real reject, reviews ending in continue and in exit, a due list, and an exit case that stays open until every proof and the sign-off are in, even when access is added or a proof is replaced after signing. A non-owner cannot open an exit, and a review cannot be decided once an exit exists. The lifecycle half prints `lifecycle check: 19 of 19 PASS` on the shipped demo config and on `examples/company.sample.json`. Then it runs the 10 golden cases in `data/samples/golden-cases.json`, the follow-up wording checks, and the mutation audit, and ends with `golden eval: 24 of 24 PASS`. The register step uses `company_name` from the config. It does not grade a model. An approval is recorded only when the name is the person already on the route. Exit sign-off is recorded only from the approver for `lifecycle.exit_signoff_role` (security when that key is absent). On the shipped demo config that signer is Lena Hoffmann. On the Northwind sample that signer is Evan Cho.
 
 ## End a vendor: offboarding
 
