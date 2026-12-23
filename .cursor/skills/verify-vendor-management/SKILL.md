@@ -26,7 +26,7 @@ If either fails, stop and fix the setup before driving anything.
 ## Drive
 1. `make test` and `make test-fork` pass.
 2. For each sample, run `python3 -m scripts.run <sample>` (the same as `make run SAMPLE=<sample>`).
-3. `make eval` prints `lifecycle check: 19 of 19 PASS`, then golden cases, wording checks, and a mutation audit, ending with `golden eval: 24 of 24 PASS`.
+3. `make eval` prints `lifecycle check: 19 of 19 PASS`, then golden cases, wording checks, and a mutation audit, ending with `golden eval: 25 of 25 PASS`.
 4. Check that the commands for all four stages start. This prints nothing when all pass:
    `for m in need_vendor request_approvals record_approval ticket stale_check digest vendor_record review register usage_audit offboard offboard_run offboard_route offboard_ticket owner_checkin offboard_approve offboard_teardown offboard_status offboard_digest; do python3 -m scripts.$m --help >/dev/null || echo "FAIL $m"; done`
 

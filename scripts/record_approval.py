@@ -38,7 +38,6 @@ VAGUE_REPLIES = {
     "seems fine", "seems good",
     "fine", "good", "ok", "okay", "sure", "lgtm",
     "all good", "fine by me", "good to go",
-    "yes", "yep", "yeah",
 }
 
 

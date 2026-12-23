@@ -66,6 +66,12 @@ class RecordApprovalTest(unittest.TestCase):
         self.assertEqual((read_ticket("VR-0001", self.tickets_dir), read_audit("VR-0001", self.runs_dir)), before)
         self.assertEqual(self.record(manager, **{"--quote": "Fine for 90 days."}).returncode, 0)
 
+    def test_bare_yes_from_the_named_approver_is_accepted(self):
+        manager = self.sample["approver_replies"][0]
+        result = self.record(manager, **{"--quote": "yes"})
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(read_ticket("VR-0001", self.tickets_dir)["approvers"]["manager"]["decision"], "approved")
+
     def test_replays_zendesk_replies_to_expected_status(self):
         manager, security = self.sample["approver_replies"]
         first = self.record(manager)

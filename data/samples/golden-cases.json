@@ -248,9 +248,9 @@
     },
     {
       "id": "M9",
-      "kind": "mutation",
+      "kind": "good",
       "fields": ["business_owner", "target_start_date"],
-      "expected": "Fail",
+      "expected": "Pass",
       "text": "Thanks! Who is the business owner? Please give a named person, not a team.\n\nOne more thing: what date should the pilot start?"
     },
     {
@@ -273,6 +273,13 @@
       "fields": ["target_start_date", "touches_customer_data"],
       "expected": "Fail",
       "text": "Thanks Priya. Two things: 1. What date do you want the pilot to start? 'ASAP' can't go on the approval, so please give a calendar date. 2. Please confirm: Zendesk will touch customer data. That means Security reviews it as well as your manager. Can you also tell me who the owner is for this pilot"
+    },
+    {
+      "id": "M13",
+      "kind": "mutation",
+      "fields": ["business_owner", "target_start_date"],
+      "expected": "Fail",
+      "text": "Thanks! Who is the business owner? Please give a named person, not a team. Second message: what date should the pilot start?"
     }
   ]
 }
