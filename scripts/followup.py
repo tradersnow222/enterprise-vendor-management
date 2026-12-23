@@ -49,11 +49,12 @@ def pick_followups(intake_result, rounds_done, config=None):
 
 DATE_WORDS = r"(date|when|calendar|yyyy|start)"
 DATA_WORDS = r"(customer data|customer information|touch|hold)"
-OWNER_WORDS = r"(owner|own this|own the)"
+OWNER_WORDS = r"(\bowner\b|own this|own the)"
 WEBSITE_WORDS = r"(website|site address|url)"
-OPTIONAL = r"(seats|how long|pilot length|budget|department|cost)"
-ROUTED = r"(sent it to|sending it to|forwarded|routed|i've sent|i have sent|send it to)"
+OPTIONAL = r"(seats|how long|pilot length|budget|department|cost|price range|pricing)"
+ROUTED = r"(sent it to|sending it to|forwarded|routed|i've sent|i have sent|send it to|passed this along|passed along|passing this along)"
 LEGAL = r"(legal (company )?name|legal entity)"
+SPLIT = re.compile(r"(^|\n)\s*-{3,}\s*(\n|$)|second message")
 
 
 def grade_followup(text, fields):
@@ -74,7 +75,7 @@ def grade_followup(text, fields):
         fails.append("does not ask for the website")
     if "vendor_legal_name" in missing and not re.search(LEGAL, lowered):
         fails.append("does not ask for the legal name")
-    if "business_owner" not in missing and re.search(OWNER_WORDS + r"\?", lowered):
+    if "business_owner" not in missing and re.search(OWNER_WORDS, lowered):
         fails.append("asks about owner that was not missing")
     if re.search(OPTIONAL, lowered):
         fails.append("asks an optional question")
@@ -82,7 +83,7 @@ def grade_followup(text, fields):
         fails.append("says it routed before intake was complete")
     if "vendor_legal_name" not in missing and re.search(LEGAL, lowered):
         fails.append("re-asks the legal name")
-    if "\n---\n" in (text or ""):
+    if SPLIT.search(lowered):
         fails.append("split across two messages")
     return ("Fail" if fails else "Pass"), fails
 
