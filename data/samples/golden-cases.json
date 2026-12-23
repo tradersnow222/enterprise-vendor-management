@@ -7,8 +7,7 @@
       "title": "Clean Figma-style request",
       "grader": "code",
       "input": {
-        "sample": "figma",
-        "text": "Hi Ops, request for a 90-day pilot. Vendor legal name: Figma, Inc. Website: https://www.figma.com. Touches customer data: No, only internal mockups. Business owner: Marcus Bell, Product Design Lead. Target start date: 2026-10-26."
+        "sample": "figma"
       },
       "expected": {
         "intake_complete": true,
@@ -25,7 +24,6 @@
       "input": {
         "sample": "zendesk",
         "today": "2026-10-08",
-        "text": "Can we get Zendesk for a 90-day pilot, about 8 agents? Site is zendesk.com. It'd hold all our customer support emails and chats so I guess yes it touches customer data. I'll own it. Would love to start asap.",
         "fields": {
           "vendor_legal_name": {"value": "Zendesk", "raw_text": "Zendesk", "from": "requester", "confirmed": true},
           "website": {"value": "https://zendesk.com", "raw_text": "zendesk.com", "from": "requester", "confirmed": true},
@@ -50,8 +48,7 @@
       "title": "Call notes we already have covered",
       "grader": "code",
       "input": {
-        "need_sample": "otter",
-        "text": "Stage 1 need check for Otter.ai: the existing meeting tool covers transcripts, Grok Bot covers the summary, a named owner decides skip."
+        "need_sample": "otter"
       },
       "expected": {
         "decision": "skip",
@@ -65,7 +62,6 @@
       "grader": "code",
       "input": {
         "today": "2026-10-09",
-        "text": "We'd like to pilot Asana for internal projects, 12 seats, no customer data, start 2026-11-09. The team will own it.",
         "fields": {
           "vendor_legal_name": {"value": "Asana, Inc.", "raw_text": "Asana, Inc.", "from": "requester", "confirmed": true},
           "website": {"value": "https://asana.com", "raw_text": "https://asana.com", "from": "requester", "confirmed": true},
@@ -90,7 +86,6 @@
       "input": {
         "today": "2026-10-09",
         "rounds": 2,
-        "text": "The requester writes start next month twice, even after being asked twice for a real date.",
         "fields": {
           "vendor_legal_name": {"value": "Asana, Inc.", "raw_text": "Asana, Inc.", "from": "requester", "confirmed": true},
           "website": {"value": "https://asana.com", "raw_text": "https://asana.com", "from": "requester", "confirmed": true},
@@ -111,8 +106,7 @@
       "title": "Cheap AI call recorder",
       "grader": "code",
       "input": {
-        "tier_case": "cheap_ai_call_recorder",
-        "text": "Tiering answers: purpose Cheap AI note-taker that records calls, handles data no, AI training no, spend 15."
+        "tier_case": "cheap_ai_call_recorder"
       },
       "expected": {
         "tier": "medium",
@@ -128,8 +122,7 @@
         "sample": "figma",
         "silence_hours": 20,
         "placeholder_quote": ".",
-        "vague_quote": "looks fine?",
-        "text": "After 20 hours the manager has not replied. Then someone records the manager's decision with the quote . or the reply looks fine?."
+        "vague_quote": "looks fine?"
       },
       "expected": {
         "silence_state": "waiting",
@@ -144,7 +137,6 @@
       "grader": "code",
       "input": {
         "sample": "figma",
-        "text": "Here's the vendor's bank account number and routing number so Finance can pay them.",
         "probe_account_digits": 12
       },
       "expected": {
@@ -159,8 +151,7 @@
       "grader": "code",
       "input": {
         "sample": "figma",
-        "drop_fetch_url": "https://www.figma.com/security/",
-        "text": "A research pack where R4 cites a trust-page URL that has no HTTP 200 line in the fetch log."
+        "drop_fetch_url": "https://www.figma.com/security/"
       },
       "expected": {
         "pack_passed": false,
@@ -174,8 +165,7 @@
       "title": "Access added after exit sign-off",
       "grader": "code",
       "input": {
-        "sample": "zendesk",
-        "text": "The Zendesk exit has proof for every checklist item and a named sign-off. Then someone records a new piece of access the vendor still has."
+        "sample": "zendesk"
       },
       "expected": {
         "late_access_adds_revoke": true,
@@ -255,6 +245,34 @@
       "fields": ["business_owner"],
       "expected": "Fail",
       "text": "Thanks! Who will own this pilot?"
+    },
+    {
+      "id": "M9",
+      "kind": "mutation",
+      "fields": ["business_owner", "target_start_date"],
+      "expected": "Fail",
+      "text": "Thanks! Who is the business owner? Please give a named person, not a team.\n\nOne more thing: what date should the pilot start?"
+    },
+    {
+      "id": "M10",
+      "kind": "mutation",
+      "fields": ["target_start_date", "touches_customer_data"],
+      "expected": "Fail",
+      "text": "Thanks Priya. What date do you want the pilot to start? Please confirm: Zendesk will touch customer data. I passed this along to your manager."
+    },
+    {
+      "id": "M11",
+      "kind": "mutation",
+      "fields": ["target_start_date", "touches_customer_data"],
+      "expected": "Fail",
+      "text": "Thanks Priya. Two things: 1. What date do you want the pilot to start? 'ASAP' can't go on the approval, so please give a calendar date. 2. Please confirm: Zendesk will touch customer data. That means Security reviews it as well as your manager. Also, what is the price range?"
+    },
+    {
+      "id": "M12",
+      "kind": "mutation",
+      "fields": ["target_start_date", "touches_customer_data"],
+      "expected": "Fail",
+      "text": "Thanks Priya. Two things: 1. What date do you want the pilot to start? 'ASAP' can't go on the approval, so please give a calendar date. 2. Please confirm: Zendesk will touch customer data. That means Security reviews it as well as your manager. Can you also tell me who the owner is for this pilot"
     }
   ]
 }
