@@ -12,6 +12,7 @@ Vendors are real public companies. Every Acme person, message, time, and approve
 | `vr-0004-otter.json` | Otter.ai, Inc. | Rejected vendor | All five fields in the first message. Customer calls, so **manager + Security**. The manager approves and Security rejects, so it ends **rejected**, about 1.0 days open, 3 exceptions. Pack: 12 rows, 2 not found, with fetch log `vr-0004-otter-fetch-log.csv`. |
 | `vr-0001-zendesk-audit.csv` | Zendesk, Inc. | Expected audit log from the hand-run | 18 rows: 10 script, 4 model, 4 person. |
 | `tier-cases.json` | Synthesized scope answers | Tiering cases, not a full vendor request | A free tool that asks for Google Drive, and a cheap AI note-taker that records calls, are not Low. |
+| `golden-cases.json` | Ten golden eval cases | Code-checked intake, routing, skip, tier, approval, pack, and exit cases, plus follow-up wording rows | `make eval` runs these after the lifecycle check. |
 
 ## What's in each file
 - `people`: requester, manager, and Security reviewer (only when needed).
