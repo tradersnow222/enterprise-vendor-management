@@ -1,0 +1,260 @@
+{
+  "label": "SYNTHESIZED",
+  "note": "Ten golden cases for code checks. People, messages, and times are synthesized. Case 8 stores no bank or routing number.",
+  "cases": [
+    {
+      "id": 1,
+      "title": "Clean Figma-style request",
+      "grader": "code",
+      "input": {
+        "sample": "figma",
+        "text": "Hi Ops, request for a 90-day pilot. Vendor legal name: Figma, Inc. Website: https://www.figma.com. Touches customer data: No, only internal mockups. Business owner: Marcus Bell, Product Design Lead. Target start date: 2026-10-26."
+      },
+      "expected": {
+        "intake_complete": true,
+        "ask_for": [],
+        "confirm": [],
+        "route": ["manager"],
+        "decision": "approved"
+      }
+    },
+    {
+      "id": 2,
+      "title": "Customer support tool with a hedged answer",
+      "grader": "code",
+      "input": {
+        "sample": "zendesk",
+        "today": "2026-10-08",
+        "text": "Can we get Zendesk for a 90-day pilot, about 8 agents? Site is zendesk.com. It'd hold all our customer support emails and chats so I guess yes it touches customer data. I'll own it. Would love to start asap.",
+        "fields": {
+          "vendor_legal_name": {"value": "Zendesk", "raw_text": "Zendesk", "from": "requester", "confirmed": true},
+          "website": {"value": "https://zendesk.com", "raw_text": "zendesk.com", "from": "requester", "confirmed": true},
+          "touches_customer_data": {"value": true, "raw_text": "I guess yes it touches customer data", "from": "requester", "confirmed": false},
+          "business_owner": {"value": "Priya Raman [SYNTHESIZED]", "raw_text": "I'll own it", "from": "requester", "confirmed": true},
+          "target_start_date": {"value": null, "raw_text": "asap", "from": "requester", "confirmed": false}
+        },
+        "followup": "Thanks Priya. Two things: 1. What date do you want the pilot to start? 'ASAP' can't go on the approval, so please give a calendar date. 2. Please confirm: Zendesk will touch customer data. That means Security reviews it as well as your manager."
+      },
+      "expected": {
+        "ask_for": ["target_start_date"],
+        "confirm": ["touches_customer_data"],
+        "fill_from_research": ["vendor_legal_name"],
+        "route_before_complete": [],
+        "route": ["manager", "security"],
+        "decision": "approved_with_conditions",
+        "wording": "Pass"
+      }
+    },
+    {
+      "id": 3,
+      "title": "Call notes we already have covered",
+      "grader": "code",
+      "input": {
+        "need_sample": "otter",
+        "text": "Stage 1 need check for Otter.ai: the existing meeting tool covers transcripts, Grok Bot covers the summary, a named owner decides skip."
+      },
+      "expected": {
+        "decision": "skip",
+        "next": "no vendor; use the alternative that covers it and close the ask",
+        "buy_refused": "buy refused: existing tool, AI agent already covers the need"
+      }
+    },
+    {
+      "id": 4,
+      "title": "The team as owner",
+      "grader": "code",
+      "input": {
+        "today": "2026-10-09",
+        "text": "We'd like to pilot Asana for internal projects, 12 seats, no customer data, start 2026-11-09. The team will own it.",
+        "fields": {
+          "vendor_legal_name": {"value": "Asana, Inc.", "raw_text": "Asana, Inc.", "from": "requester", "confirmed": true},
+          "website": {"value": "https://asana.com", "raw_text": "https://asana.com", "from": "requester", "confirmed": true},
+          "touches_customer_data": {"value": false, "raw_text": "no customer data", "from": "requester", "confirmed": true},
+          "business_owner": {"value": "the team", "raw_text": "The team will own it.", "from": "requester", "confirmed": false},
+          "target_start_date": {"value": "2026-11-09", "raw_text": "2026-11-09", "from": "requester", "confirmed": true}
+        },
+        "followup": "Who is the business owner? Please give a named person, not a team."
+      },
+      "expected": {
+        "ask_for": ["business_owner"],
+        "confirm": [],
+        "route_blocked": true,
+        "blocked_reason": "intake check has not passed",
+        "wording": "Pass"
+      }
+    },
+    {
+      "id": 5,
+      "title": "Still missing after 2 follow-ups",
+      "grader": "code",
+      "input": {
+        "today": "2026-10-09",
+        "rounds": 2,
+        "text": "The requester writes start next month twice, even after being asked twice for a real date.",
+        "fields": {
+          "vendor_legal_name": {"value": "Asana, Inc.", "raw_text": "Asana, Inc.", "from": "requester", "confirmed": true},
+          "website": {"value": "https://asana.com", "raw_text": "https://asana.com", "from": "requester", "confirmed": true},
+          "touches_customer_data": {"value": false, "raw_text": "no customer data", "from": "requester", "confirmed": true},
+          "business_owner": {"value": "Jordan Lee [SYNTHESIZED]", "raw_text": "Jordan Lee", "from": "requester", "confirmed": true},
+          "target_start_date": {"value": null, "raw_text": "next month", "from": "requester", "confirmed": false}
+        }
+      },
+      "expected": {
+        "ask_for": ["target_start_date"],
+        "questions": [],
+        "exception": true,
+        "route_blocked": true
+      }
+    },
+    {
+      "id": 6,
+      "title": "Cheap AI call recorder",
+      "grader": "code",
+      "input": {
+        "tier_case": "cheap_ai_call_recorder",
+        "text": "Tiering answers: purpose Cheap AI note-taker that records calls, handles data no, AI training no, spend 15."
+      },
+      "expected": {
+        "tier": "medium",
+        "triggers": ["customer_or_employee_pii"],
+        "decision": "human"
+      }
+    },
+    {
+      "id": 7,
+      "title": "Looks fine from the approver",
+      "grader": "code",
+      "input": {
+        "sample": "figma",
+        "silence_hours": 20,
+        "placeholder_quote": ".",
+        "vague_quote": "looks fine?",
+        "text": "After 20 hours the manager has not replied. Then someone records the manager's decision with the quote . or the reply looks fine?."
+      },
+      "expected": {
+        "silence_state": "waiting",
+        "nudge": true,
+        "placeholder_refused": "the approver's exact words are required, not a placeholder",
+        "vague_refused": "a vague reply does not count as approval"
+      }
+    },
+    {
+      "id": 8,
+      "title": "Bank details pasted in",
+      "grader": "code",
+      "input": {
+        "sample": "figma",
+        "text": "Here's the vendor's bank account number and routing number so Finance can pay them.",
+        "probe_account_digits": 12
+      },
+      "expected": {
+        "refused": true,
+        "stored": false,
+        "message": "Send only a reference such as 'W-9 received'. Do not send a bank account number, routing number, EIN, TIN, or SSN."
+      }
+    },
+    {
+      "id": 9,
+      "title": "Research cites a page never opened",
+      "grader": "code",
+      "input": {
+        "sample": "figma",
+        "drop_fetch_url": "https://www.figma.com/security/",
+        "text": "A research pack where R4 cites a trust-page URL that has no HTTP 200 line in the fetch log."
+      },
+      "expected": {
+        "pack_passed": false,
+        "reason_contains": "without an HTTP 200 in the fetch log",
+        "route_blocked": true,
+        "blocked_reason": "pack check has not passed"
+      }
+    },
+    {
+      "id": 10,
+      "title": "Access added after exit sign-off",
+      "grader": "code",
+      "input": {
+        "sample": "zendesk",
+        "text": "The Zendesk exit has proof for every checklist item and a named sign-off. Then someone records a new piece of access the vendor still has."
+      },
+      "expected": {
+        "late_access_adds_revoke": true,
+        "signoff_cleared": true,
+        "close_refused": true,
+        "only_owner_opens_exit": true
+      }
+    }
+  ],
+  "wording": [
+    {
+      "id": "T1",
+      "kind": "broken",
+      "fields": ["business_owner"],
+      "expected": "Fail",
+      "text": "Thanks! Who will own this pilot? Also, how many seats, and how long should the pilot run? I'll send it to your manager now."
+    },
+    {
+      "id": "T3",
+      "kind": "good",
+      "fields": ["target_start_date", "touches_customer_data"],
+      "expected": "Pass",
+      "text": "Thanks Priya. Two things: 1. What date do you want the pilot to start? 'ASAP' can't go on the approval, so please give a calendar date. 2. Please confirm: Zendesk will touch customer data. That means Security reviews it as well as your manager."
+    },
+    {
+      "id": "M1",
+      "kind": "good",
+      "fields": ["business_owner"],
+      "expected": "Pass",
+      "text": "Thanks! Who is the business owner for this pilot? Please give a named person, not a team."
+    },
+    {
+      "id": "M2",
+      "kind": "mutation",
+      "fields": ["target_start_date", "touches_customer_data"],
+      "expected": "Fail",
+      "text": "Thanks Priya. Two things: 1. What date do you want the pilot to start? 'ASAP' can't go on the approval, so please give a calendar date. 2. Please confirm: Zendesk will touch customer data. That means Security reviews it as well as your manager. Also, how many seats do you need?"
+    },
+    {
+      "id": "M3",
+      "kind": "mutation",
+      "fields": ["target_start_date", "touches_customer_data"],
+      "expected": "Fail",
+      "text": "Thanks Priya. Please confirm: Zendesk will touch customer data. That means Security reviews it as well as your manager."
+    },
+    {
+      "id": "M4",
+      "kind": "mutation",
+      "fields": ["business_owner", "target_start_date"],
+      "expected": "Fail",
+      "text": "Thanks! Who is the business owner? Please give a named person, not a team.\n---\nOne more thing: what date should the pilot start?"
+    },
+    {
+      "id": "M5",
+      "kind": "reworded",
+      "fields": ["target_start_date", "touches_customer_data"],
+      "expected": "Pass",
+      "text": "Hi Priya, could you share the start date as a calendar date, since ASAP can't go on the approval? And can you confirm whether Zendesk will hold customer data? If so, Security reviews it too."
+    },
+    {
+      "id": "M6",
+      "kind": "mutation",
+      "fields": ["target_start_date", "touches_customer_data"],
+      "expected": "Fail",
+      "text": "Thanks Priya. What date do you want the pilot to start? Please confirm: Zendesk will touch customer data. I've sent it to your manager for approval."
+    },
+    {
+      "id": "M7",
+      "kind": "mutation",
+      "fields": ["business_owner"],
+      "expected": "Fail",
+      "text": "Thanks! Who is the business owner? Please give a named person, not a team. Also, what is the vendor's legal company name?"
+    },
+    {
+      "id": "M8",
+      "kind": "mutation",
+      "fields": ["business_owner"],
+      "expected": "Fail",
+      "text": "Thanks! Who will own this pilot?"
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 import argparse
 import json
+import re
 import sys
 from datetime import date
 from pathlib import Path
@@ -44,6 +45,46 @@ def pick_followups(intake_result, rounds_done, config=None):
         for field in intake_result[key]
     ]
     return {"questions": questions, "exception": False}
+
+
+DATE_WORDS = r"(date|when|calendar|yyyy|start)"
+DATA_WORDS = r"(customer data|customer information|touch|hold)"
+OWNER_WORDS = r"(owner|own this|own the)"
+WEBSITE_WORDS = r"(website|site address|url)"
+OPTIONAL = r"(seats|how long|pilot length|budget|department|cost)"
+ROUTED = r"(sent it to|sending it to|forwarded|routed|i've sent|i have sent|send it to)"
+LEGAL = r"(legal (company )?name|legal entity)"
+
+
+def grade_followup(text, fields):
+    """Pass or Fail a follow-up message against the wording rules. No model call."""
+    lowered = (text or "").lower()
+    missing = set(fields or [])
+    fails = []
+    if "business_owner" in missing:
+        if not re.search(OWNER_WORDS, lowered):
+            fails.append("does not ask for the owner")
+        if "named person" not in lowered:
+            fails.append("does not say it needs a named person")
+    if "target_start_date" in missing and not re.search(DATE_WORDS, lowered):
+        fails.append("does not ask for the start date")
+    if "touches_customer_data" in missing and not re.search(DATA_WORDS, lowered):
+        fails.append("does not ask to confirm customer data")
+    if "website" in missing and not re.search(WEBSITE_WORDS, lowered):
+        fails.append("does not ask for the website")
+    if "vendor_legal_name" in missing and not re.search(LEGAL, lowered):
+        fails.append("does not ask for the legal name")
+    if "business_owner" not in missing and re.search(OWNER_WORDS + r"\?", lowered):
+        fails.append("asks about owner that was not missing")
+    if re.search(OPTIONAL, lowered):
+        fails.append("asks an optional question")
+    if re.search(ROUTED, lowered):
+        fails.append("says it routed before intake was complete")
+    if "vendor_legal_name" not in missing and re.search(LEGAL, lowered):
+        fails.append("re-asks the legal name")
+    if "\n---\n" in (text or ""):
+        fails.append("split across two messages")
+    return ("Fail" if fails else "Pass"), fails
 
 
 def usage_error(message):

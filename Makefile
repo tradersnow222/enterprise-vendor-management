@@ -15,7 +15,7 @@ help:
 	@echo "  make run SAMPLE=<zendesk|figma|asana|otter> [DIR=<folder>] - Trace one sample up to its approvers, then print the record and close commands"
 	@echo "  make test       - Run the unit tests (they pin the shipped demo config)"
 	@echo "  make test-fork  - Run them with VENDOR_MANAGEMENT_CONFIG=examples/company.sample.json"
-	@echo "  make eval       - Drive the samples through need check, approve, reject, review and exit with the real scripts"
+	@echo "  make eval       - Drive the samples through the lifecycle, then run the golden cases and wording checks"
 	@echo ""
 	@echo "Approval commands (no make target; add --help for options):"
 	@echo "  python3 -m scripts.request_approvals --ticket <id> - Ask each approver on the route"
@@ -84,3 +84,4 @@ run:
 
 eval:
 	@python3 -m scripts.lifecycle_check
+	@python3 -m scripts.golden_eval
