@@ -68,6 +68,8 @@ def main(argv):
             return 1
         try:
             exact_words(args.quote, f"the approver's exact words are required, not a placeholder: {args.quote!r}")
+            if args.quote.strip().rstrip("?").strip().lower() == "looks fine":
+                raise ValueError("a vague reply does not count as approval")
             updated = record_decision(ticket["approvers"], args.role, args.name, args.decision, args.at, args.condition)
             if args.role in ticket.get("approvers", {}):
                 routed = ticket["approvers"][args.role].get("name") or (load_config().get("approvers") or {}).get(args.role)
