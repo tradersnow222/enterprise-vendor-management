@@ -55,6 +55,14 @@ class RecordApprovalTest(unittest.TestCase):
         self.assertEqual((read_ticket("VR-0001", self.tickets_dir), read_audit("VR-0001", self.runs_dir)), before)
         self.assertEqual(self.record(manager, **{"--quote": "OK, go."}).returncode, 0)
 
+    def test_vague_looks_fine_reply_is_refused(self):
+        manager = self.sample["approver_replies"][0]
+        before = (read_ticket("VR-0001", self.tickets_dir), read_audit("VR-0001", self.runs_dir))
+        result = self.record(manager, **{"--quote": "looks fine?"})
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("a vague reply does not count as approval", result.stdout)
+        self.assertEqual((read_ticket("VR-0001", self.tickets_dir), read_audit("VR-0001", self.runs_dir)), before)
+
     def test_replays_zendesk_replies_to_expected_status(self):
         manager, security = self.sample["approver_replies"]
         first = self.record(manager)

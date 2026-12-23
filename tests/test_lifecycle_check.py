@@ -57,7 +57,7 @@ class LifecycleCheckTest(unittest.TestCase):
 
     def test_makefile_eval_runs_the_check(self):
         makefile = (REPO_ROOT / "Makefile").read_text()
-        self.assertIn("eval:\n\t@python3 -m scripts.lifecycle_check\n", makefile)
+        self.assertIn("eval:\n\t@python3 -m scripts.lifecycle_check\n\t@python3 -m scripts.golden_eval\n", makefile)
 
 
 if __name__ == "__main__":
